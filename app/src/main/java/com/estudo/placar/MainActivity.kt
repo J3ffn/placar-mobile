@@ -20,7 +20,6 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Fullscreen (sem barra de status / ocupa 100% da tela)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowInsetsControllerCompat(window, window.decorView).let { controller ->
             controller.hide(
@@ -31,7 +30,6 @@ class MainActivity : AppCompatActivity() {
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         }
 
-        // ViewBinding
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -41,11 +39,9 @@ class MainActivity : AppCompatActivity() {
             scoreB = savedInstanceState.getInt("scoreB", 0)
         }
 
-        // Configura gestos nos placares
         setupScoreView(binding.tvScoreA, isTeamA = true)
         setupScoreView(binding.tvScoreB, isTeamA = false)
 
-        // Botão central de reset
         binding.btnReset.setOnClickListener {
             scoreA = 0
             scoreB = 0
@@ -55,7 +51,6 @@ class MainActivity : AppCompatActivity() {
         updateScores()
     }
 
-    // Salva os valores antes de destruir a Activity (ex: rotação)
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt("scoreA", scoreA)
@@ -96,11 +91,6 @@ class MainActivity : AppCompatActivity() {
         binding.tvScoreB.text = scoreB.toString()
     }
 
-    /**
-     * Detecta:
-     * - toque simples (tap) -> onTap()
-     * - fling para baixo -> onSwipeDown()
-     */
     private class ScoreGestureListener(
         private val onTap: () -> Unit,
         private val onSwipeDown: () -> Unit
@@ -127,13 +117,11 @@ class MainActivity : AppCompatActivity() {
             val SWIPE_THRESHOLD = 100
             val SWIPE_VELOCITY_THRESHOLD = 100
 
-            // Movimento mais vertical que horizontal
             if (abs(diffY) > abs(diffX)
                 && abs(diffY) > SWIPE_THRESHOLD
                 && abs(velocityY) > SWIPE_VELOCITY_THRESHOLD
             ) {
                 if (diffY > 0) {
-                    // Swipe para baixo
                     onSwipeDown()
                     return true
                 }
